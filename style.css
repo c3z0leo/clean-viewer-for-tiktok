@@ -1,0 +1,500 @@
+/* ===== パネル非表示・UI非表示 ===== */
+.tt-hidden-comment,
+.tt-hidden-sidebar,
+.tt-hidden-ui,
+.tt-hide-poster {
+  display: none !important;
+}
+
+.tt-no-bg-image {
+  background-image: none !important;
+}
+
+.tt-expanded-parent-grid {
+  grid-template-columns: 1fr !important;
+}
+
+.tt-expanded-video-col {
+  width: 100% !important;
+  max-width: 100vw !important;
+  flex: 1 1 100% !important;
+  margin-right: 0 !important;
+}
+
+.tt-no-left-margin {
+  margin-left: 0 !important;
+}
+
+.tt-no-left-padding {
+  padding-left: 0 !important;
+}
+
+.tt-no-right-margin {
+  margin-right: 0 !important;
+}
+
+.tt-no-right-padding {
+  padding-right: 0 !important;
+}
+
+/* ===== Cleanモード（全UI非表示・動画のみ） ===== */
+body.tt-clean-mode #tt-btn-menu,
+body.tt-clean-mode #tt-right-controls,
+body.tt-clean-mode #tt-top-search-form,
+body.tt-clean-mode #tt-app-overlay,
+body.tt-clean-mode .tt-overlay-actions,
+body.tt-clean-mode .tt-float-nav-arrows,
+body.tt-clean-mode .tt-float-top-pill {
+  display: none !important;
+}
+
+/* TikTok本体のオーバーレイUIはスクロール高さを壊さないよう visibility で非表示化 */
+body.tt-clean-mode .tt-clean-hide {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 全画面切り替え瞬間のみ scroll-snap を一時停止して別動画へのズレを防止 */
+.tt-no-scroll-snap {
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ===== Cleanボタン（OFF時はMenuの右隣・通常サイズ） ===== */
+#tt-clean-zone {
+  position: fixed;
+  top: 6px;
+  left: 152px;
+  z-index: 2147483647;
+  padding: 8px;
+  box-sizing: border-box;
+  pointer-events: none;
+  transition: left 0.15s ease, top 0.15s ease;
+}
+
+#tt-btn-clean {
+  pointer-events: auto;
+}
+
+/* Clean ON時：左上コーナーに大きめの◯ボタン（直径104px）を隠して配置し、ホバー時のみ表示 */
+body.tt-clean-mode #tt-clean-zone {
+  top: 0 !important;
+  left: 0 !important;
+  width: 132px;
+  height: 132px;
+  padding: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  pointer-events: auto;
+  transition: none;
+}
+
+body.tt-clean-mode #tt-btn-clean {
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+body.tt-clean-mode #tt-clean-zone:hover #tt-btn-clean,
+body.tt-clean-mode #tt-btn-clean:focus-visible {
+  opacity: 0.92;
+  pointer-events: auto;
+}
+
+/* ===== CleanモードON時の解除ガイド（トースト案内） ===== */
+#tt-clean-toast {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 2147483647;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#tt-clean-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== フォロー中フィード動画の余白・幅制約を解消 ===== */
+.tt-fit-feed-ancestor {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 右側のスクロール矢印(^/v)のみをフロート化して動画幅を開放 */
+.tt-float-nav-arrows {
+  position: fixed !important;
+  right: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 40 !important;
+}
+
+/* 右上のプロフィール・アプリ等ピルがレイアウト幅を取る場合は右上のままフロート化 */
+.tt-float-top-pill {
+  position: fixed !important;
+  top: 14px !important;
+  right: 16px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  z-index: 2147483645 !important;
+}
+
+.tt-fit-feed-item {
+  position: relative !important;
+  display: flex !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+.tt-fit-video-wrap {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  width: var(--tt-video-w, 100%) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #000000 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.tt-fit-video-inner {
+  height: 100% !important;
+  max-height: 100vh !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #000000 !important;
+  box-sizing: border-box !important;
+}
+
+.tt-fit-video {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100vh !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  background-color: #000000 !important;
+}
+
+/* フォロー中フィード右下のアクションバー（純正の音量バーを避けるため2ボタン分ほど上へ） */
+.tt-overlay-actions {
+  position: absolute !important;
+  right: 12px !important;
+  bottom: 165px !important;
+  z-index: 60 !important;
+  pointer-events: auto !important;
+  margin: 0 !important;
+}
+
+/* ===== ボタン共通スタイル ===== */
+.tt-ext-toggle-btn {
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.68);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: background 0.15s ease, left 0.15s ease, right 0.15s ease, top 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+  user-select: none;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.tt-ext-toggle-btn:hover {
+  opacity: 1;
+}
+
+.tt-ext-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.tt-ext-toggle-btn.is-on {
+  background: #fe2c55;
+  border-color: #fe2c55;
+  opacity: 0.95;
+}
+
+/* 左上Menuボタン（位置はJSでサイドバー・ドロワー・音量バー・純正バーを避けて自動調整） */
+#tt-btn-menu {
+  position: fixed;
+  top: 14px;
+  left: 84px;
+  z-index: 2147483647;
+}
+
+/* 右上コントロール（Comment） */
+#tt-right-controls {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: right 0.15s ease, top 0.15s ease;
+}
+
+/* ===== 画面上部中央の透過検索欄（純正検索欄がない動画画面のみ） ===== */
+#tt-top-search-form {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  width: clamp(140px, 32vw, 300px);
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  opacity: 0.65;
+  transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease, left 0.15s ease, width 0.15s ease;
+  box-sizing: border-box;
+}
+
+#tt-top-search-form:hover,
+#tt-top-search-form:focus-within {
+  opacity: 1;
+  background: rgba(20, 20, 20, 0.85);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+#tt-top-search-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#tt-top-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+#tt-top-search-submit {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  padding: 0 0 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== アプリ風オーバーレイ（下部概要＋右下アクションバー） ===== */
+#tt-app-overlay {
+  position: fixed;
+  z-index: 2147483640;
+  pointer-events: none;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* 下部の視認性確保用グラデーション */
+#tt-app-overlay::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 220px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+  pointer-events: none;
+}
+
+/* 左下：投稿者・概要・楽曲 */
+.tt-app-info {
+  position: absolute;
+  left: 16px;
+  right: 84px;
+  bottom: 58px;
+  z-index: 2;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tt-app-author {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.tt-app-author:hover {
+  text-decoration: underline;
+}
+
+.tt-app-desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.94);
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.tt-app-desc.is-expanded {
+  display: block;
+  max-height: 36vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.tt-app-music {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 右下：縦並びアクションボタン（純正の音量バーを避けるため2ボタン分ほど上へ） */
+.tt-app-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 205px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.tt-app-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #ffffff;
+  user-select: none;
+  transition: transform 0.1s ease;
+}
+
+.tt-app-action-btn:active {
+  transform: scale(0.9);
+}
+
+.tt-app-action-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.45);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tt-app-action-btn:hover .tt-app-action-circle {
+  background: rgba(40, 40, 40, 0.72);
+}
+
+.tt-app-action-btn.is-liked .tt-app-action-circle {
+  color: #fe2c55;
+}
+
+.tt-app-action-btn.is-saved .tt-app-action-circle {
+  color: #face15;
+}
+
+.tt-app-action-btn.is-copied .tt-app-action-circle {
+  color: #22c55e;
+}
+
+.tt-app-action-btn.is-copy-error .tt-app-action-circle {
+  color: #ef4444;
+}
+
+.tt-app-action-count {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  min-height: 12px;
+}

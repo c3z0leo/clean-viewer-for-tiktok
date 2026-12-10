@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Clean Viewer for TikTok",
+  "version": "1.0.2",
+  "description": "PCブラウザ版TikTokのコメント欄・左サイドバー・各種UIをワンクリックで切り替え、アプリ風表示や全画面クリーン視聴を実現する拡張機能です。",
+  "permissions": ["clipboardWrite"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.tiktok.com/*", "https://tiktok.com/*"],
+      "css": ["style.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
